@@ -51,11 +51,11 @@ flowchart LR
 
 Instead of hardcoded pixel coordinates that break across screen resolutions, every slice boundary is computed proportionally from the input image height $H$:
 
-$$\text{row\_bottom}_i = \lfloor 0.862 \cdot H \rfloor - (7 - i) \cdot \lfloor 0.093 \cdot H \rfloor$$
+$$\text{bottom}_i = \lfloor 0.862 \cdot H \rfloor - (7 - i) \cdot \lfloor 0.093 \cdot H \rfloor$$
 
-$$y_{\text{start}} = \max\left(0,\ (\text{row\_bottom}_i - \text{row\_height}) + \lfloor p_{\text{top}, i} \cdot H \rfloor\right)$$
+$$y_{\text{start}} = \max\left(0, (\text{bottom}_i - \text{height}) + \lfloor p_{\text{top}, i} \cdot H \rfloor\right)$$
 
-$$y_{\text{end}} = \min\left(H,\ \text{row\_bottom}_i + \lfloor p_{\text{bottom}, i} \cdot H \rfloor\right)$$
+$$y_{\text{end}} = \min\left(H, \text{bottom}_i + \lfloor p_{\text{bottom}, i} \cdot H \rfloor\right)$$
 
 | Row Index | Output File | Top Padding Ratio ($p_{\text{top}}$) | Bottom Padding Ratio ($p_{\text{bottom}}$) | Position |
 | :---: | :--- | :---: | :---: | :--- |
