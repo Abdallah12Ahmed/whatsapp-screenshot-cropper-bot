@@ -217,6 +217,14 @@ tempCodeRunnerFile.py
 # Marimo
 marimo/_static/
 marimo/_lsp/
+
+
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+workspace_*/
 __marimo__/
 
 # Streamlit
